@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="preload" as="image" href="./assets/lost.webp"><title>BUDDYCAM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07080a;color:#f5f4ee;font:14px "Segoe UI",sans-serif;overflow:hidden;user-select:none}canvas,#splash,main,#loss{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+button,input,small,.mono,output{font:600 13px Consolas,monospace;letter-spacing:1.3px}
+#splash{text-align:center;cursor:pointer;background:linear-gradient(#090b107a,transparent 48%,#06090ea8)}
+#splash h1{margin:10vh 0 0;font:clamp(72px,9vw,180px)/1 Impact;letter-spacing:-.026em;text-shadow:0 3px 16px #0006}
+h1 span{color:#ed4c3c}h1 b{font-weight:400;color:#faf9f1}
+#splash p{position:absolute;bottom:13%;width:100%;text-align:center;font:600 16px Consolas;letter-spacing:2.6px;text-shadow:0 1px 5px black}
+#splash p:before{content:'';display:inline-block;width:9px;height:9px;background:#ff483b;margin:0 13px 1px 0;animation:blink 1.6s infinite alternate}
+@keyframes blink{to{opacity:.32}}
+#splash small{position:absolute;bottom:5vh;left:6vw;color:#deddd7}
+main{display:flex;align-items:center;padding:6.5vw;background:linear-gradient(90deg,#07080afc 1%,#07080aea 24%,#080a10a8 48%,#080a1012 91%)}
+header,footer{position:absolute;left:6.5vw;right:6.5vw;display:flex;align-items:center;justify-content:space-between;font:12px Consolas;letter-spacing:1.6px;color:#dedbd5}
+header{top:6vh}footer{bottom:6vh}
+header b:before{content:'●';color:#fc5642;margin-right:8px}
+section{width:min(415px,68vw)}
+h1{margin:0;font:clamp(60px,7.5vw,160px)/1 Impact;letter-spacing:-.024em;white-space:nowrap}
+#mission,#info{font-size:16px;color:#cfced0;margin:12px 0 26px;min-height:22px}
+button,input{color:inherit;border:none;outline-offset:4px;background:none}
+button{cursor:pointer;display:block;height:41px;padding:0;text-align:left;text-transform:uppercase}
+button:focus-visible,button:hover{color:#ff7263}
+.primary{width:265px;height:48px;padding:0 16px;color:#0c0c0d;background:#efeee7;margin:5px 0 9px}
+.primary:after{content:'↗';float:right;font:20px/14px Arial}.primary:hover{background:#e9483a;color:#fff}
+h2{font:45px Impact;margin:0 0 18px}
+input[type=text]{border:1px solid #ffffff59;height:54px;background:#0008;padding:8px;width:265px;font-size:23px;text-transform:uppercase;letter-spacing:4px;margin-bottom:10px}
+label{display:flex;justify-content:space-between;margin:12px 0;color:#ccc}input[type=range]{accent-color:#e9473a}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}dd{margin:0;color:#bbb}dt{font:bold 14px Consolas}
+#loss{background-size:600% 600%;pointer-events:none}
+#status,#check,#room{position:absolute;pointer-events:none;font:700 2.25vw Consolas;text-shadow:0 1px 4px black;transform:translate(-50%,-50%);left:50%;top:50%;color:#52fd84;filter:blur(.48px)}
+#room,#check{font:14px Consolas;letter-spacing:1.2px;top:86%;background:#0a090ac9;color:#fff;filter:none;padding:8px 12px}
+#room{top:5vh;left:4vw;transform:none}
+#fail{position:fixed;bottom:5%;right:4%;padding:17px;background:#32171b;max-width:50vw}
+@media(max-height:620px){section{transform:scale(.85);transform-origin:left}header{top:4vh}footer{bottom:3vh}}
+</style><body>
+<div id="loss" hidden></div><div id="status" hidden>CAM CONNECTED</div><div id="room" hidden></div><div id="check" hidden></div>
+<div id="splash"><h1>[<b>BUDDY</b><span>CAM</span>]</h1><p id="prompt">LOADING CAMERA</p><small>01 &nbsp; / &nbsp; SCHOOL No. 17</small></div>
+<main id="menu" hidden>
+<header><b id="feed">CAMERA ONLINE</b><span id="area">SCHOOL No. 17</span></header>
+<section id="panel"><h1 id="title">BUDDY<span>CAM</span></h1>
+<p id="mission">Free-for-all · 1–4 players</p>
+<div id="home"><button class="primary" id="create">Create room</button><button id="join">Join room</button><button id="solo">Play with bots</button></div>
+<div id="pause" hidden><button class="primary" id="resume">Resume</button><button id="copy">Copy room code</button><button id="leave">Leave game</button></div>
+<button id="controls">Controls &amp; audio</button></section>
+<section id="connect" hidden><h2>JOIN ROOM</h2><input id="code" type="text" placeholder="Room code" autocomplete="off" maxlength="6"><button id="enter" class="primary">Connect</button><p id="info">Enter the host’s six-character code.</p><button id="cancel">← Back</button></section>
+<section id="bots" hidden><h2>BOT PRACTICE</h2><button class="primary" id="block">Block 07</button><button id="forest">Dead Pines</button><button id="return">← Back</button></section>
+<section id="settings" hidden><h2>CONTROLS</h2>
+<dl><dt>W A S D</dt><dd>Move</dd><dt>Shift / C</dt><dd>Sprint / Crouch</dd><dt>Q / E</dt><dd>Lean</dd><dt>Mouse 1 / 2</dt><dd>Fire / Aim</dd><dt>R / Tab</dt><dd>Reload / Ammo</dd><dt>Esc</dt><dd>Menu / Room code</dd></dl>
+<label>Sensitivity<input type="range" min="20" max="220" value="74" id="sensitivity"></label>
+<label>Volume<input type="range" min="0" max="100" value="54" id="volume"></label>
+<label>Render scale<input type="range" min="45" max="100" value="85" id="scale"></label>
+<button id="back">← Back</button></section>
+<footer><span>AK-47 &nbsp; / &nbsp; 7.62 MM</span><span id="foot">OVERCAST</span></footer></main>
+<div id="fail" hidden></div>
+<script>window.onerror=message=>{const el=document.getElementById('fail');el.hidden=false;el.textContent=message}</script>
+<script src="./peer.js"></script><script src="./game.js"></script></body></html>
