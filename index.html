@@ -1,56 +1,108 @@
-<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="preload" as="image" href="./assets/lost.webp"><title>BUDDYCAM</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="preload" as="image" href="./assets/lost.webp"><title>BUDDYCAM</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07080a;color:#f5f4ee;font:14px "Segoe UI",sans-serif;overflow:hidden;user-select:none}canvas,#splash,main,#loss{position:absolute;inset:0;width:100%;height:100%}
-[hidden]{display:none!important}
-button,input,small,.mono,output{font:600 13px Consolas,monospace;letter-spacing:1.3px}
-#splash{text-align:center;cursor:pointer;background:linear-gradient(#090b107a,transparent 48%,#06090ea8)}
-#splash h1{margin:10vh 0 0;font:clamp(72px,9vw,180px)/1 Impact;letter-spacing:-.026em;text-shadow:0 3px 16px #0006}
-h1 span{color:#ed4c3c}h1 b{font-weight:400;color:#faf9f1}
-#splash p{position:absolute;bottom:13%;width:100%;text-align:center;font:600 16px Consolas;letter-spacing:2.6px;text-shadow:0 1px 5px black}
-#splash p:before{content:'';display:inline-block;width:9px;height:9px;background:#ff483b;margin:0 13px 1px 0;animation:blink 1.6s infinite alternate}
-@keyframes blink{to{opacity:.32}}
-#splash small{position:absolute;bottom:5vh;left:6vw;color:#deddd7}
-main{display:flex;align-items:center;padding:6.5vw;background:linear-gradient(90deg,#07080afc 1%,#07080aea 24%,#080a10a8 48%,#080a1012 91%)}
-header,footer{position:absolute;left:6.5vw;right:6.5vw;display:flex;align-items:center;justify-content:space-between;font:12px Consolas;letter-spacing:1.6px;color:#dedbd5}
-header{top:6vh}footer{bottom:6vh}
-header b:before{content:'●';color:#fc5642;margin-right:8px}
-section{width:min(415px,68vw)}
-h1{margin:0;font:clamp(60px,7.5vw,160px)/1 Impact;letter-spacing:-.024em;white-space:nowrap}
-#mission,#info{font-size:16px;color:#cfced0;margin:12px 0 26px;min-height:22px}
-button,input{color:inherit;border:none;outline-offset:4px;background:none}
-button{cursor:pointer;display:block;height:41px;padding:0;text-align:left;text-transform:uppercase}
-button:focus-visible,button:hover{color:#ff7263}
-.primary{width:265px;height:48px;padding:0 16px;color:#0c0c0d;background:#efeee7;margin:5px 0 9px}
-.primary:after{content:'↗';float:right;font:20px/14px Arial}.primary:hover{background:#e9483a;color:#fff}
-h2{font:45px Impact;margin:0 0 18px}
-input[type=text]{border:1px solid #ffffff59;height:54px;background:#0008;padding:8px;width:265px;font-size:23px;text-transform:uppercase;letter-spacing:4px;margin-bottom:10px}
-label{display:flex;justify-content:space-between;margin:12px 0;color:#ccc}input[type=range]{accent-color:#e9473a}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}dd{margin:0;color:#bbb}dt{font:bold 14px Consolas}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#f3f3f1;background:#030406;user-select:none;font:14px Consolas,monospace;--red:#ff1327;--line:#fff7}
+[hidden]{display:none!important}canvas,main,#splash,#black,#popup,#loss{position:fixed;inset:0;width:100%;height:100%}
+button,input,select{font:inherit;color:inherit;letter-spacing:.07em;border-radius:0}
+button{cursor:pointer;background:none;border:0;text-transform:uppercase;padding:0}button:disabled{opacity:.45}button:focus-visible{outline:2px solid white;outline-offset:4px}
+#splash{cursor:pointer;display:grid;place-items:center;background:radial-gradient(ellipse,#0002,#020308a3 90%),linear-gradient(#0007,transparent 50%,#000b);text-shadow:0 2px 7px #000}
+#splash:after,main:after{content:'';pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px)}
+#splash:before{content:'';position:absolute;inset:4%;background:linear-gradient(90deg,#fff 20px,transparent 20px) 0 0,linear-gradient(#fff 20px,transparent 20px) 0 0;opacity:.6;clip-path:polygon(0 0,27px 0,27px 1px,1px 1px,1px 27px,0 27px)}
+.brand{font:normal min(13vw,23vh)/.97 Impact,'Arial Narrow',sans-serif;letter-spacing:-.022em;display:inline-flex;position:relative;align-items:center;transform:scaleX(.87);filter:drop-shadow(0 0 14px #f0011a80)}
+.brand .type{font-weight:normal;background:linear-gradient(90deg,#fff8f4,#ddd);color:transparent;background-clip:text;text-shadow:0 0 20px #fff4}
+.brand em{color:#ff1221;font-style:normal;text-shadow:0 0 9px #ff0019ab,0 0 29px #ff0019a6}
+.brand:before,.brand:after{content:'';height:.95em;width:.092em;border:.041em solid #ff0a1b;box-shadow:0 0 18px #ff001dd1,inset 0 0 8px #ff001d88}
+.brand:before{border-right:none;margin-right:.034em}.brand:after{border-left:none;margin-left:.052em}
+#splash .brand{margin-top:-9vh}
+.streak{position:absolute;top:-3%;left:-20%;width:140%;height:2px;background:linear-gradient(90deg,transparent,#e60d1c88 25%,#ffb9ad 50%,#e60d1c88 75%,transparent);box-shadow:0 0 20px #fb182b88}
+.streak.low{top:103%;transform:scaleX(-1)}
+.streak:after{content:'';position:absolute;top:50%;left:var(--sweep,24%);transform:translate(-50%,-50%);width:24%;height:clamp(21px,4vh,52px);background:radial-gradient(ellipse,#fff 1%,#ffd1c7 5%,#ff241e 16%,#ff001462 39%,transparent 71%);opacity:var(--upper,1)}
+.streak.low:after,.reflections:after{opacity:var(--lower,.78)}
+@media(prefers-reduced-motion:no-preference){
+ #splash:not([style]) .streak:after{animation:scan 1.7s ease-in-out infinite alternate}
+ @keyframes scan{from{left:14%}to{left:86%}}
+}
+.reflections,.reflections:before,.reflections:after{position:absolute;inset:0;pointer-events:none}
+.reflections:before,.reflections:after{content:'';background:radial-gradient(ellipse 40% 67% at var(--sweep,24%) 32%,#ff021b5c,transparent 95%)}
+.reflections:before{opacity:var(--upper,1)}
+.reflections:after{transform:rotate(180deg)}
+#prompt{position:absolute;bottom:15%;font:700 clamp(13px,1.22vw,23px) Consolas;letter-spacing:.22em;display:flex;align-items:center;gap:22px}
+#prompt:before,#prompt:after{content:'';height:2px;width:clamp(38px,5vw,96px);background:var(--red);box-shadow:0 0 13px red;animation:pulse 1.7s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
+#black{z-index:10;background:black;opacity:0;pointer-events:none;transition:opacity .32s}
+main,#popup{display:flex;align-items:center;justify-content:center}
+main{background:radial-gradient(ellipse at 52% 52%,transparent 40%,#0009)}
+#corner{position:absolute;top:5vh;right:5vw;display:flex;align-items:center;gap:22px}
+#nameBadge{border-right:1px solid #fff6;padding-right:22px;letter-spacing:.14em;font-weight:bold}
+#controls{display:flex;align-items:center;font-size:13px;gap:10px}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#controls:hover,#nameBadge:hover,.back:hover{color:#ff5962}
+#home{display:flex;gap:clamp(12px,1.8vw,38px);align-items:center;margin-top:14vh}
+.card{position:relative;isolation:isolate;width:min(23vw,34vh);aspect-ratio:.73;display:grid;place-items:center;overflow:hidden;border:1px solid #d7e2e490;box-shadow:0 4px 32px #0009;transition:transform .24s,border-color .17s,box-shadow .22s}
+.card img,.card:after{content:'';position:absolute;inset:0;z-index:-1}
+.card img{width:100%;height:100%;object-fit:cover;object-position:var(--position,50% 50%);filter:saturate(.67) brightness(.86);transition:transform .48s,filter .25s}
+.card:after{background:linear-gradient(0deg,#020307ea,#08090919 26%,#0008 49%,#03040811 78%,#0006)}
+.card:hover,.card:focus-visible{border-color:#fff;box-shadow:0 0 0 1px white,0 0 16px #ffffff36;transform:scale(1.046);outline:0}
+.card:is(:hover,:focus-visible) img{transform:scale(1.058);filter:saturate(.91) brightness(1.04)}
+.card strong{font:italic 800 clamp(16px,2.17vw,4vh) Consolas;letter-spacing:.03em;text-shadow:0 2px 4px black,0 0 9px #000;transition:translate .22s}
+.card small{position:absolute;bottom:6%;left:8%;font-size:clamp(10px,.82vw,16px);letter-spacing:.12em;text-shadow:0 1px 4px #000}
+.card i{position:absolute;right:7%;bottom:4.3%;font:22px Arial}
+.card span{position:absolute;top:52%;opacity:0;line-height:1.5;font-size:clamp(10px,.85vw,16px);transition:opacity .22s;width:83%;text-shadow:0 1px 5px black}
+.card:is(:hover,:focus-visible) span{opacity:1}.card:is(:hover,:focus-visible) strong{translate:0 -65%}
+#create{--position:47% center}#solo{--position:center 10%}
+.card .num{position:absolute;top:6%;left:8%;font:12px Consolas;color:#f9fafa;letter-spacing:.12em}
+#home:before{content:'[BUDDYCAM]';position:absolute;top:4vh;left:5vw;color:#ff0b21;font:26px Impact;letter-spacing:1px;text-shadow:0 0 16px #f005}
+#pause{position:absolute;left:6vw;display:grid;gap:8px;width:clamp(235px,22vw,376px)}
+main.paused{background:linear-gradient(90deg,#0009,transparent 70%)}
+main.paused:after{display:none}
+.rect,.back,#micDevices{display:block;font:clamp(14px,1.18vw,24px) Consolas;letter-spacing:.06em}
+.rect{width:100%;text-align:left;border:1px solid #c3c1bd;padding:.48em .68em;background:#06060980}
+.rect:hover:enabled,.rect:focus-visible,.primary{color:#101114;background:#efefed}
+.primary:hover:enabled{background:#ff2332;color:white;border-color:#ff2332}
+.back{margin-top:25px;color:#bebebd}
+.box{width:min(460px,87vw);border:1px solid #ffffff47;background:#090a0df2;padding:clamp(24px,3vw,54px);box-shadow:0 25px 95px #000a}
+h2{font:normal 40px Impact,sans-serif;letter-spacing:.016em;margin:0 0 18px;text-transform:uppercase}
+.box p{line-height:1.5;color:#ccc;margin:10px 0 20px}
+.box input[type=text],select{width:100%;padding:13px;background:#0007;border:1px solid #fff6;font-size:19px;text-transform:uppercase;margin:0 0 15px;outline-color:white}
+#bots .rect,#settings .rect{margin-top:8px}
+#popup{z-index:7;background:#000b;backdrop-filter:blur(5px)}
+#notice .box{width:auto}#notice{width:min(540px,86vw);background:#0b0b0deb;border-left:3px solid var(--red);padding:26px 32px}
+#notice p{font:21px 'Segoe UI';margin:0 0 22px}
+#settings{width:min(730px,92vw);max-height:91vh;overflow:auto}
+#settings .columns{display:grid;grid-template-columns:1fr 1.1fr;gap:34px}
+dl{display:grid;grid-template-columns:1fr 1fr;row-gap:10px;margin:0 0 22px}dd{margin:0;color:#ccc}
+label{display:block;margin:0 0 14px}input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:#e7e7ea}
+#settings select,#settings button{font-size:14px}#settings select{margin:12px 0}#micInfo{font-size:12px}
 #loss{background-size:600% 600%;pointer-events:none}
-#status,#check,#room{position:absolute;pointer-events:none;font:700 2.25vw Consolas;text-shadow:0 1px 4px black;transform:translate(-50%,-50%);left:50%;top:50%;color:#52fd84;filter:blur(.48px)}
-#room,#check{font:14px Consolas;letter-spacing:1.2px;top:86%;background:#0a090ac9;color:#fff;filter:none;padding:8px 12px}
-#room{top:5vh;left:4vw;transform:none}
-#fail{position:fixed;bottom:5%;right:4%;padding:17px;background:#32171b;max-width:50vw}
-@media(max-height:620px){section{transform:scale(.85);transform-origin:left}header{top:4vh}footer{bottom:3vh}}
+#status,#check,#room,#micState,#events{position:fixed;color:#fff;text-shadow:1px 1px 4px black;pointer-events:none}
+#status,#check{left:50%;top:50%;transform:translate(-50%,-50%);color:#51ff8a;font:bold 2.25vw Consolas;filter:blur(.5px)}
+#check,#room,#micState{font:14px Consolas;letter-spacing:1px;background:#06070ad6;color:white;filter:none;padding:8px 12px}
+#room{top:5vh;left:4vw}#check{top:86%}#micState{top:5vh;right:4vw}#micState.hot{border-left:3px solid #f22}
+#events{z-index:6;bottom:5vh;left:4vw;line-height:1.75;font-size:clamp(14px,1.12vw,21px)}
+#fail{position:fixed;bottom:10px;right:10px;background:#421015;padding:12px;z-index:11}
+@media(max-width:710px){#settings .columns{grid-template-columns:1fr}.card{width:28vw}.card small{font-size:8px}.card span{font-size:9px}.card i{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style><body>
 <div id="loss" hidden></div><div id="status" hidden>CAM CONNECTED</div><div id="room" hidden></div><div id="check" hidden></div>
-<div id="splash"><h1>[<b>BUDDY</b><span>CAM</span>]</h1><p id="prompt">LOADING CAMERA</p><small>01 &nbsp; / &nbsp; SCHOOL No. 17</small></div>
+<div id="splash"><div class="reflections" aria-hidden="true"></div>
+<div class="brand"><i class="streak"></i><b class="type">BUDDY</b><em>CAM</em><i class="streak low"></i></div>
+<div id="prompt">LOADING CAMERA</div></div>
 <main id="menu" hidden>
-<header><b id="feed">CAMERA ONLINE</b><span id="area">SCHOOL No. 17</span></header>
-<section id="panel"><h1 id="title">BUDDY<span>CAM</span></h1>
-<p id="mission">Free-for-all · 1–4 players</p>
-<div id="home"><button class="primary" id="create">Create room</button><button id="join">Join room</button><button id="solo">Play with bots</button></div>
-<div id="pause" hidden><button class="primary" id="resume">Resume</button><button id="copy">Copy room code</button><button id="leave">Leave game</button></div>
-<button id="controls">Controls &amp; audio</button></section>
-<section id="connect" hidden><h2>JOIN ROOM</h2><input id="code" type="text" placeholder="Room code" autocomplete="off" maxlength="6"><button id="enter" class="primary">Connect</button><p id="info">Enter the host’s six-character code.</p><button id="cancel">← Back</button></section>
-<section id="bots" hidden><h2>BOT PRACTICE</h2><button class="primary" id="block">Block 07</button><button id="forest">Dead Pines</button><button id="return">← Back</button></section>
-<section id="settings" hidden><h2>CONTROLS</h2>
-<dl><dt>W A S D</dt><dd>Move</dd><dt>Shift / C</dt><dd>Sprint / Crouch</dd><dt>Q / E</dt><dd>Lean</dd><dt>Mouse 1 / 2</dt><dd>Fire / Aim</dd><dt>R / Tab</dt><dd>Reload / Ammo</dd><dt>Esc</dt><dd>Menu / Room code</dd></dl>
-<label>Sensitivity<input type="range" min="20" max="220" value="74" id="sensitivity"></label>
-<label>Volume<input type="range" min="0" max="100" value="54" id="volume"></label>
-<label>Render scale<input type="range" min="45" max="100" value="85" id="scale"></label>
-<button id="back">← Back</button></section>
-<footer><span>AK-47 &nbsp; / &nbsp; 7.62 MM</span><span id="foot">OVERCAST</span></footer></main>
-<div id="fail" hidden></div>
+<div id="corner"><button id="nameBadge"></button><button id="controls"><svg viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 12h4m5 0h9M3 18h9m5 0h4"/><circle cx="14.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="14.5" cy="18" r="2.5"/></svg>Settings</button></div>
+<section id="home">
+<button class="card" id="create"><b class="num">01</b><strong>Host game</strong><span>Create a private room for up to four players.</span><small>School No. 17</small><i>↗</i></button>
+<button class="card" id="join"><b class="num">02</b><strong>Join game</strong><span>Enter a room code to join your friends.</span><small>Room code</small><i>↗</i></button>
+<button class="card" id="solo"><b class="num">03</b><strong>Quickplay</strong><span>Choose a map and play against bots.</span><small>Bot practice</small><i>↗</i></button>
+</section>
+<section id="pause" hidden><button class="rect" id="resume">Resume</button><button class="rect" id="copy">Copy room code</button><button class="rect" id="pauseSettings">Controls &amp; audio</button><button class="rect" id="leave">Leave game</button></section>
+<section id="connect" class="box" hidden><h2>Join game</h2><input id="code" aria-label="Room code" type="text" placeholder="Room code" maxlength="6" autocomplete="off"><button class="rect primary" id="enter">Connect</button><p id="info">Enter the host’s six-character code.</p><button class="back" id="cancel">← Back</button></section>
+<section id="bots" class="box" hidden><h2>Quickplay</h2><button id="block" class="rect">Block 07</button><button id="forest" class="rect">Dead Pines</button><button id="return" class="back">← Back</button></section>
+<section id="settings" class="box" hidden><h2>Controls &amp; audio</h2><div class="columns"><div>
+<dl><dt>W A S D</dt><dd>Move</dd><dt>Shift / C</dt><dd>Run / Crouch</dd><dt>Q / E</dt><dd>Lean</dd><dt>Mouse 1 / 2</dt><dd>Fire / Aim</dd><dt>R / Tab</dt><dd>Reload / Ammo</dd><dt>M</dt><dd>Toggle mic</dd><dt>Esc</dt><dd>Menu</dd></dl>
+<label>Sensitivity<input type="range" min="20" max="220" value="74" id="sensitivity"></label><label>Render scale<input type="range" min="45" max="100" value="85" id="scale"></label></div>
+<div><label>Game volume<input type="range" min="0" max="100" value="54" id="volume"></label>
+<label>Microphone level<input id="sendGain" type="range" min="0" max="200" value="100"></label><label>Other players’ voices<input id="receiveGain" type="range" min="0" max="200" value="100"></label>
+<button class="rect" id="enableMic">Enable microphone</button><select id="micDevices" hidden aria-label="Microphone"></select><button id="disableMic" class="rect" hidden>Disable microphone</button><p id="micInfo">Microphone off</p></div></div>
+<button id="back" class="back">← Back</button></section></main>
+<div id="popup" hidden><form class="box" id="nameForm"><h2>Operator name</h2><p>Use up to 15 letters. Other players will see this name.</p><input type="text" id="playerName" aria-label="Operator name" autocomplete="off" required maxlength="15" placeholder="Your name"><button type="submit" class="rect primary">Continue</button></form><div id="notice" hidden><p id="noticeText"></p><button class="rect" id="dismiss">Return to menu</button></div></div>
+<div id="events" aria-live="polite"></div><div id="micState" hidden></div><div id="black"></div><div id="fail" hidden></div>
 <script>window.onerror=message=>{const el=document.getElementById('fail');el.hidden=false;el.textContent=message}</script>
-<script src="./peer.js"></script><script src="./game.js"></script></body></html>
+<script src="./peer.js"></script><script src="./game.js?v=708ea71e72b7"></script></body></html>
